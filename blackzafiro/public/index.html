@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Black Zafiro — Magic Jewelry</title>
+  <meta name="description" content="Joyería mística y oscura. Cristales naturales, plata 925, pendientes, collares y más.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- ─── HEADER ─────────────────────────────────────────────────────────── -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-crystal">◆</div>
+      <div class="logo-text">
+        <span class="logo-name">The Black Zafiro</span>
+        <span class="logo-sub">Magic Jewelry</span>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="#" onclick="showPage('home')">Inicio</a>
+      <a href="#" onclick="showPage('shop')">Tienda</a>
+      <a href="#" onclick="filterCategory('collares')">Collares</a>
+      <a href="#" onclick="filterCategory('aretes')">Aretes</a>
+      <a href="#" onclick="filterCategory('pulseras')">Pulseras</a>
+      <a href="#" onclick="filterCategory('anillos')">Anillos</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Buscar joyas..." oninput="handleSearch(this.value)">
+        <span class="search-icon">⚲</span>
+      </div>
+      <button class="icon-btn" onclick="toggleCart()" title="Carrito">
+        🛒<span id="cartBadge" class="cart-badge hidden">0</span>
+      </button>
+      <div class="user-menu" id="userMenu">
+        <button class="icon-btn" id="userBtn" onclick="toggleUserMenu()" title="Mi cuenta">👤</button>
+        <div id="userDropdown" class="dropdown hidden"></div>
+      </div>
+      <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </div>
+  <div id="mobileNav" class="mobile-nav hidden">
+    <a href="#" onclick="showPage('home');toggleMobileMenu()">🏠 Inicio</a>
+    <a href="#" onclick="showPage('shop');toggleMobileMenu()">🔮 Tienda</a>
+    <a href="#" onclick="filterCategory('collares');toggleMobileMenu()">⬥ Collares</a>
+    <a href="#" onclick="filterCategory('aretes');toggleMobileMenu()">⬥ Aretes</a>
+    <a href="#" onclick="filterCategory('pulseras');toggleMobileMenu()">⬥ Pulseras</a>
+    <a href="#" onclick="filterCategory('anillos');toggleMobileMenu()">⬥ Anillos</a>
+    <a href="#" onclick="handleUserMobile();toggleMobileMenu()">👤 Mi Cuenta</a>
+    <a href="#" onclick="showPage('support');toggleMobileMenu()">💬 Soporte</a>
+  </div>
+</header>
+
+<!-- ─── CART SIDEBAR ───────────────────────────────────────────────────── -->
+<div id="cartOverlay" class="overlay hidden" onclick="toggleCart()"></div>
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h2>✦ Tu Carrito Místico</h2>
+    <button onclick="toggleCart()" class="close-btn">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div id="cartFooter" class="cart-footer hidden">
+    <div class="cart-total">
+      <span>Total Mágico:</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="goToCheckout()">
+      Finalizar Compra ✦
+    </button>
+  </div>
+</div>
+
+<!-- ─── MAIN ───────────────────────────────────────────────────────────── -->
+<main id="main">
+
+  <!-- ══ HOME ══════════════════════════════════════════════════════════ -->
+  <section id="page-home" class="page">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">✦ &nbsp; Colección Mística &nbsp; ✦</div>
+        <h1 class="hero-title">
+          <span>THE BLACK</span>
+          <span class="highlight">ZAFIRO</span>
+        </h1>
+        <p class="hero-subtitle">Joyería que canaliza el poder ancestral de las piedras y la magia oscura</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-lg" onclick="showPage('shop')">Explorar Colección</button>
+          <button class="btn btn-ghost btn-lg" onclick="filterCategory('collares')">Ver Collares</button>
+        </div>
+      </div>
+      <div class="hero-decoration">
+        <div class="crystal-1">◆</div>
+        <div class="crystal-2">◇</div>
+        <div class="crystal-3">✦</div>
+        <div class="moon-deco">☽</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Nuestras Colecciones</h2>
+        <div class="section-divider">✦ ─────── ✦</div>
+        <p class="section-subtitle">Cada categoría, una vibración diferente</p>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card" onclick="filterCategory('collares')">
+          <div class="category-icon">🔮</div>
+          <h3>Collares</h3>
+          <p>Colgantes de cristales y piedras naturales</p>
+        </div>
+        <div class="category-card" onclick="filterCategory('aretes')">
+          <div class="category-icon">⭐</div>
+          <h3>Aretes</h3>
+          <p>Pentagramas, lunas y piedras energéticas</p>
+        </div>
+        <div class="category-card" onclick="filterCategory('pulseras')">
+          <div class="category-icon">🌙</div>
+          <h3>Pulseras</h3>
+          <p>Lunas, soles y estrellas doradas</p>
+        </div>
+        <div class="category-card" onclick="filterCategory('anillos')">
+          <div class="category-icon">💎</div>
+          <h3>Anillos</h3>
+          <p>Plata 925 con piedras naturales</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="section-header">
+        <h2 class="section-title">Piezas Destacadas</h2>
+        <div class="section-divider">✦ ─────── ✦</div>
+        <p class="section-subtitle">Seleccionadas por su energía y rareza</p>
+      </div>
+      <div id="featuredProducts" class="products-grid"></div>
+      <div class="section-footer">
+        <button class="btn btn-outline btn-lg" onclick="showPage('shop')">Ver Toda la Colección →</button>
+      </div>
+    </div>
+
+    <div class="trust-section">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🔒</div>
+          <h4>Pago Seguro</h4>
+          <p>Tus datos siempre protegidos</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">📦</div>
+          <h4>Envío Especial</h4>
+          <p>Empaque ritual para tu joya</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">✨</div>
+          <h4>100% Auténtico</h4>
+          <p>Piedras naturales certificadas</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">📱</div>
+          <h4>Soporte WhatsApp</h4>
+          <p>Atención personalizada directa</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SHOP ═══════════════════════════════════════════════════════════ -->
+  <section id="page-shop" class="page hidden">
+    <div class="shop-header">
+      <h1>La Colección Oscura</h1>
+      <p>Descubre joyas que hablan a tu alma mística</p>
+    </div>
+    <div class="shop-layout">
+      <aside class="shop-filters">
+        <div class="filter-group">
+          <h3>Categorías</h3>
+          <label class="filter-option"><input type="radio" name="cat" value="" onchange="applyFilters()" checked><span>Todas</span></label>
+          <label class="filter-option"><input type="radio" name="cat" value="collares" onchange="applyFilters()"><span>Collares</span></label>
+          <label class="filter-option"><input type="radio" name="cat" value="aretes" onchange="applyFilters()"><span>Aretes</span></label>
+          <label class="filter-option"><input type="radio" name="cat" value="pulseras" onchange="applyFilters()"><span>Pulseras</span></label>
+          <label class="filter-option"><input type="radio" name="cat" value="anillos" onchange="applyFilters()"><span>Anillos</span></label>
+        </div>
+        <div class="filter-group">
+          <h3>Precio máximo</h3>
+          <input type="range" id="priceRange" min="0" max="100" value="100" oninput="applyFilters()">
+          <span id="priceLabel">Hasta $100</span>
+        </div>
+        <div class="filter-group">
+          <h3>Ordenar por</h3>
+          <select id="sortBy" onchange="applyFilters()" class="select-dark">
+            <option value="newest">Más recientes</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+            <option value="name">Nombre A-Z</option>
+          </select>
+        </div>
+      </aside>
+      <div class="shop-products">
+        <div class="shop-toolbar">
+          <span id="productCount" class="product-count"></span>
+        </div>
+        <div id="allProducts" class="products-grid"></div>
+        <div id="noProducts" class="no-results hidden">
+          <p>✦ No se encontraron productos con esos filtros ✦</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PRODUCT DETAIL ═════════════════════════════════════════════════ -->
+  <section id="page-product" class="page hidden">
+    <div id="productDetail"></div>
+  </section>
+
+  <!-- ══ CHECKOUT ═══════════════════════════════════════════════════════ -->
+  <section id="page-checkout" class="page hidden">
+    <div class="checkout-container">
+      <h1 class="page-title">✦ Finalizar Compra</h1>
+      <div class="checkout-layout">
+        <div class="checkout-form-col">
+          <div class="form-section">
+            <h2>Información de Envío</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre completo *</label>
+                <input type="text" id="shipName" placeholder="Tu nombre completo">
+              </div>
+              <div class="form-group">
+                <label>Teléfono *</label>
+                <input type="tel" id="shipPhone" placeholder="+52 123 456 7890">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="shipEmail" placeholder="tu@email.com">
+            </div>
+            <div class="form-group">
+              <label>Dirección *</label>
+              <input type="text" id="shipAddress" placeholder="Calle, número, colonia">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Ciudad *</label>
+                <input type="text" id="shipCity" placeholder="Ciudad">
+              </div>
+              <div class="form-group">
+                <label>Estado / Provincia *</label>
+                <input type="text" id="shipState" placeholder="Estado">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Código Postal *</label>
+                <input type="text" id="shipZip" placeholder="12345">
+              </div>
+              <div class="form-group">
+                <label>País *</label>
+                <input type="text" id="shipCountry" placeholder="México" value="México">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Notas del pedido</label>
+              <textarea id="orderNotes" placeholder="Instrucciones especiales, talla de anillo, etc."></textarea>
+            </div>
+          </div>
+          <div class="form-section">
+            <h2>Método de Pago</h2>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="transferencia" checked>
+                <div class="payment-card">
+                  <span class="payment-icon">🏦</span>
+                  <div><strong>Transferencia Bancaria</strong><p>CLABE / cuenta bancaria</p></div>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="efectivo">
+                <div class="payment-card">
+                  <span class="payment-icon">💵</span>
+                  <div><strong>Efectivo / Depósito</strong><p>Depósito en tienda o corresponsal</p></div>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="whatsapp">
+                <div class="payment-card">
+                  <span class="payment-icon">📱</span>
+                  <div><strong>Coordinar por WhatsApp</strong><p>Acordamos el pago directamente</p></div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="checkout-summary">
+          <h2>Resumen del Pedido</h2>
+          <div id="checkoutItems"></div>
+          <div class="checkout-totals">
+            <div class="total-row"><span>Subtotal</span><span id="checkoutSubtotal">$0.00</span></div>
+            <div class="total-row"><span>Envío</span><span>A calcular</span></div>
+            <div class="total-row total-final"><span>Total</span><span id="checkoutTotal">$0.00</span></div>
+          </div>
+          <button class="btn btn-primary btn-full btn-lg" onclick="placeOrder()" style="margin-top:20px">
+            ✦ Confirmar Pedido
+          </button>
+          <p class="checkout-note">Recibirás confirmación por WhatsApp con los datos de pago</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONFIRMATION ═══════════════════════════════════════════════════ -->
+  <section id="page-confirmation" class="page hidden">
+    <div class="confirmation-container">
+      <div class="confirmation-icon">✦</div>
+      <h1>¡Pedido Recibido!</h1>
+      <p class="confirmation-subtitle">Tu pedido ha sido registrado exitosamente</p>
+      <div id="confirmationDetails" class="confirmation-details"></div>
+      <div class="confirmation-actions">
+        <a id="whatsappOrderBtn" href="#" target="_blank" class="btn btn-whatsapp btn-lg">
+          📱 Confirmar por WhatsApp
+        </a>
+        <button class="btn btn-outline" onclick="showPage('shop')">Seguir Comprando</button>
+      </div>
+      <div class="confirmation-info">
+        <h3>¿Qué sigue?</h3>
+        <ol>
+          <li>Presiona el botón de WhatsApp — tu pedido se enviará automáticamente</li>
+          <li>Nuestro equipo verificará tu pedido y te confirmará los datos de pago</li>
+          <li>Realiza tu pago y envía el comprobante por WhatsApp</li>
+          <li>Prepararemos tu joya con amor y la enviaremos en 1-3 días hábiles</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ACCOUNT ════════════════════════════════════════════════════════ -->
+  <section id="page-account" class="page hidden">
+    <div class="auth-container">
+      <div class="auth-header">
+        <div class="auth-crystal">◆</div>
+        <h1>Mi Cuenta Mística</h1>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Iniciar Sesión</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Registrarse</button>
+      </div>
+      <div id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="login()">Entrar al Círculo ✦</button>
+        <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="switchTab('register')">Regístrate aquí</a></p>
+      </div>
+      <div id="registerForm" class="auth-form hidden">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="regName" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" id="regPhone" placeholder="+52 123 456 7890">
+        </div>
+        <div class="form-group">
+          <label>Contraseña (mínimo 6 caracteres)</label>
+          <input type="password" id="regPassword" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="register()">Unirme al Aquelarre ✦</button>
+        <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="switchTab('login')">Inicia sesión</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MY ORDERS ══════════════════════════════════════════════════════ -->
+  <section id="page-orders" class="page hidden">
+    <div class="orders-container">
+      <h1 class="page-title">✦ Mis Pedidos</h1>
+      <div id="ordersList"></div>
+    </div>
+  </section>
+
+  <!-- ══ SUPPORT ════════════════════════════════════════════════════════ -->
+  <section id="page-support" class="page hidden">
+    <div class="support-container">
+      <h1 class="page-title">✦ Soporte & Contacto</h1>
+      <div class="support-layout">
+        <div class="support-form-section">
+          <h2>Envíanos un Mensaje</h2>
+          <div class="form-group">
+            <label>Asunto</label>
+            <select id="supportSubject" class="select-dark">
+              <option>Consulta sobre producto</option>
+              <option>Estado de mi pedido</option>
+              <option>Cambio o devolución</option>
+              <option>Información de pago</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea id="supportMessage" placeholder="Cuéntanos en qué podemos ayudarte..." rows="6"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="sendSupportMessage()">Enviar Mensaje ✦</button>
+        </div>
+        <div class="support-info-section">
+          <h2>Contacto Directo</h2>
+          <div class="contact-options">
+            <a id="whatsappContact" href="#" target="_blank" class="contact-option whatsapp-option" style="text-decoration:none">
+              <span>📱</span>
+              <div><strong>WhatsApp</strong><p>Respuesta inmediata — el canal más rápido</p></div>
+            </a>
+            <div class="contact-option">
+              <span>📧</span>
+              <div><strong>Email</strong><p>contacto@blackzafiro.com</p></div>
+            </div>
+          </div>
+          <div class="support-hours">
+            <h3>Horario de Atención</h3>
+            <p>Lunes a Viernes: 9:00am — 7:00pm</p>
+            <p>Sábado: 10:00am — 4:00pm</p>
+          </div>
+          <div id="supportHistory" class="support-history"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-crystal large">◆</div>
+      <div>
+        <div class="logo-name">The Black Zafiro</div>
+        <div class="logo-sub">Magic Jewelry</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <a href="#" onclick="showPage('shop')">Toda la colección</a>
+        <a href="#" onclick="filterCategory('collares')">Collares</a>
+        <a href="#" onclick="filterCategory('aretes')">Aretes</a>
+        <a href="#" onclick="filterCategory('pulseras')">Pulseras</a>
+        <a href="#" onclick="filterCategory('anillos')">Anillos</a>
+      </div>
+      <div class="footer-col">
+        <h4>Mi Cuenta</h4>
+        <a href="#" onclick="showPage('account')">Iniciar Sesión</a>
+        <a href="#" onclick="showPage('orders')">Mis Pedidos</a>
+        <a href="#" onclick="showPage('support')">Soporte</a>
+      </div>
+      <div class="footer-col">
+        <h4>Información</h4>
+        <a href="#">Política de Envíos</a>
+        <a href="#">Devoluciones</a>
+        <a href="#">Privacidad</a>
+        <a href="/admin">Admin ◆</a>
+      </div>
+    </div>
+    <div class="footer-social">
+      <a id="footerWhatsapp" href="#" target="_blank" class="social-btn">📱 WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>✦ © 2024 The Black Zafiro — Magic Jewelry. Todos los derechos reservados. ✦</p>
+  </div>
+</footer>
+
+<div id="toastContainer" class="toast-container"></div>
+<div id="loadingOverlay" class="loading-overlay hidden"><div class="loading-spinner">◆</div></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

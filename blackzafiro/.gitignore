@@ -1,0 +1,9 @@
+blackzafiro.db
+blackzafiro.db-shm
+blackzafiro.db-wal
+uploads/*
+!uploads/.gitkeep
+__pycache__/
+*.pyc
+.env
+node_modules/
