@@ -466,11 +466,12 @@ def serve_frontend(path):
     return send_file(str(PUBLIC_DIR / "index.html"))
 
 # ─── MAIN ─────────────────────────────────────────────────────────────────────
+# init_db() runs at import time so gunicorn picks it up too
+init_db()
 
 if __name__ == "__main__":
-    init_db()
-    print(f"\n🔮 The Black Zafiro corriendo en http://localhost:{PORT}")
-    print(f"👑 Admin:  http://localhost:{PORT}/admin")
-    print(f"📱 WhatsApp: {WHATSAPP}")
+    print(f"\n The Black Zafiro corriendo en http://localhost:{PORT}")
+    print(f"   Admin:  http://localhost:{PORT}/admin")
+    print(f"   WhatsApp: {WHATSAPP}")
     print(f"\n   admin@blackzafiro.com / Admin2024!\n")
     app.run(host="0.0.0.0", port=PORT, debug=False)
